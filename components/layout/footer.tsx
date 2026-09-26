@@ -1,16 +1,90 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 
-const footerLinks = {
-  Services: ["Networking", "Cloud solutions", "Cybersecurity", "Business automation"],
-  Company: ["Our approach", "Industries", "Featured projects", "Contact"],
-};
+const footerGroups = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "About", href: "#about" },
+      { label: "Services", href: "#services" },
+      { label: "Solutions", href: "#solutions" },
+      { label: "Featured projects", href: "#work" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "Our approach", href: "#about" },
+      { label: "How we deliver", href: "#work" },
+      { label: "Quality commitment", href: "#testimonials-heading" },
+      { label: "Talk to QPID", href: "#contact" },
+    ],
+  },
+];
 
 export function Footer() {
-  const [submitted, setSubmitted] = useState(false);
   const year = new Date().getFullYear();
-  return <footer className="relative overflow-hidden bg-navy text-white"><div className="noise pointer-events-none absolute inset-0 opacity-30"/><div className="container-site relative"><div className="grid gap-10 border-b border-white/15 py-16 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow !text-blue-200">Stay connected</p><h2 className="display-title mt-4 max-w-xl text-4xl font-semibold sm:text-5xl">Useful technology thinking. No noise.</h2><p className="mt-5 max-w-md text-sm leading-6 text-slate-300">A considered quarterly note on infrastructure, security and the practical decisions shaping modern businesses.</p></div><form onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }} className="self-end"><label className="sr-only" htmlFor="newsletter-email">Your email address</label><div className="flex flex-col gap-3 sm:flex-row"><input id="newsletter-email" type="email" required placeholder="Your work email" className="border-white/20 bg-white/10 !text-white placeholder:text-slate-400 sm:flex-1"/><button className="inline-flex items-center justify-center gap-2 rounded-xl bg-growth px-5 py-3 text-sm font-semibold transition hover:bg-green-500">Subscribe <ArrowRight size={16}/></button></div>{submitted && <p className="mt-3 text-sm text-green-300">Thank you. You’re on the list.</p>}<p className="mt-3 text-xs text-slate-400">One considered email per quarter. Unsubscribe at any time.</p></form></div><div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_.7fr_.7fr_1fr]"><div><a href="#top" className="flex items-center gap-2 text-lg font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-lg bg-growth text-sm">Q</span>QPID Solutions</a><p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">Secure, intelligent digital infrastructure for businesses ready to move with confidence.</p><div className="mt-6 flex gap-2"><a className="grid size-9 place-items-center rounded-full border border-white/20 text-slate-200 transition hover:border-white hover:bg-white hover:text-navy" href="#contact" aria-label="QPID Solutions on LinkedIn"><Linkedin size={16}/></a><a className="grid size-9 place-items-center rounded-full border border-white/20 text-slate-200 transition hover:border-white hover:bg-white hover:text-navy" href="#contact" aria-label="QPID Solutions on Instagram"><Instagram size={16}/></a></div></div>{Object.entries(footerLinks).map(([heading, links]) => <div key={heading}><h2 className="text-sm font-semibold">{heading}</h2><ul className="mt-5 space-y-3">{links.map((link) => <li key={link}><a href={link === "Contact" ? "#contact" : "#services"} className="link-underline text-sm text-slate-300 hover:text-white">{link}</a></li>)}</ul></div>)}<address className="not-italic"><h2 className="text-sm font-semibold">Contact</h2><div className="mt-5 space-y-4 text-sm leading-6 text-slate-300"><a href={`mailto:${siteConfig.email}`} className="flex gap-3 hover:text-white"><Mail className="mt-1 shrink-0 text-blue-300" size={16}/>{siteConfig.email}</a><a href={`tel:${siteConfig.phone.replaceAll(" ", "")}`} className="flex gap-3 hover:text-white"><Phone className="mt-1 shrink-0 text-blue-300" size={16}/>{siteConfig.phone}</a><p className="flex gap-3"><MapPin className="mt-1 shrink-0 text-blue-300" size={16}/>{siteConfig.address}</p></div></address></div><div className="flex flex-col gap-3 border-t border-white/15 py-7 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between"><p>© {year} QPID Solutions (Pty) Ltd. All rights reserved.</p><div className="flex gap-5"><a href="#top" className="hover:text-white">Privacy</a><a href="#top" className="hover:text-white">Terms</a><p>Connectivity · Innovation · Security</p></div></div></div></footer>;
+  const reduced = useReducedMotion();
+
+  return (
+    <motion.footer initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }} className="relative isolate overflow-hidden bg-navy text-white" aria-label="Site footer">
+      <Image
+        src="/images/qpid-hero-infrastructure.png"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-[65%_center] opacity-50"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_26_61_/_0.88)_0%,rgb(7_26_61_/_0.83)_38%,rgb(4_12_31_/_0.97)_100%)]" />
+      <div className="noise pointer-events-none absolute inset-0 opacity-20" />
+
+      <div className="container-site relative z-10 py-12 sm:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_.7fr_.7fr] lg:gap-8">
+          <address className="not-italic">
+            <a href="#top" className="brand-wordmark brand-wordmark--footer" aria-label="QPD Solutions home">
+              <Image src="/brand/qpd-logo.png" alt="QPD Solutions" fill sizes="176px" className="object-cover" />
+            </a>
+            <p className="eyebrow !text-blue-200">Connect</p>
+            <div className="mt-6 space-y-3 text-sm font-medium leading-5 text-slate-100">
+              <a href={`tel:${siteConfig.phone.replaceAll(" ", "")}`} className="footer-link flex w-fit max-w-full items-center gap-2"><Phone aria-hidden="true" size={15} className="shrink-0 text-blue-300" />{siteConfig.phone}</a>
+              <a href={`mailto:${siteConfig.email}`} className="footer-link flex w-fit max-w-full items-center gap-2 break-all"><Mail aria-hidden="true" size={15} className="shrink-0 text-blue-300" />{siteConfig.email}</a>
+            </div>
+            <p className="mt-6 flex max-w-xs items-start gap-2 text-sm leading-6 text-slate-300"><MapPin aria-hidden="true" size={16} className="mt-1 shrink-0 text-blue-300" />{siteConfig.address}</p>
+          </address>
+
+          {footerGroups.map((group) => (
+            <nav key={group.heading} aria-label={`${group.heading} links`}>
+              <p className="eyebrow !text-blue-200">{group.heading}</p>
+              <ul className="mt-6 space-y-3">
+                {group.links.map((link) => (
+                  <li key={link.label}><a href={link.href} className="footer-link text-sm font-medium text-slate-100">{link.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+        </div>
+
+        <div className="relative pt-16 sm:pt-24">
+          <div aria-hidden="true" className="mt-7 space-y-5 sm:space-y-7">
+            <p className="footer-display text-[#f7f4ee]">BUILD</p>
+            <p className="footer-display footer-display-outline">FORWARD.</p>
+          </div>
+          <a href="#contact" className="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white">
+            Start a conversation
+            <span className="grid size-11 place-items-center rounded-full border border-white/30 bg-white/5 transition duration-300 group-hover:scale-110 group-hover:border-blue-300 group-hover:bg-blue-400 group-hover:text-navy"><ArrowRight aria-hidden="true" size={17} /></span>
+          </a>
+        </div>
+
+        <div className="flex flex-col gap-4 pt-14 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>(c) {year} QPID Solutions (Pty) Ltd. All rights reserved.</p>
+          <p>Connecting people, businesses and technology</p>
+        </div>
+      </div>
+    </motion.footer>
+  );
 }

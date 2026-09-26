@@ -9,7 +9,8 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { FAQ } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
 import { Statement } from "@/components/sections/statement";
+import { SolutionGallery } from "@/components/sections/solution-gallery";
 
 export default function Home() {
-  return <div className="page-shell"><Navbar/><main><Hero/><TrustedBy/><About/><Statement/><Services/><Solutions/><Work/><TechnologyStack/><Process/><Testimonials/><FAQ/><Contact/></main><Footer/></div>;
+  return <div className="page-shell"><Navbar/><main id="main-content" tabIndex={-1}><Hero/><TrustedBy/><About/><Statement/><Services/><Solutions/><Work/><SolutionGallery/><TechnologyStack/><Process/><Testimonials/><FAQ/><Contact/></main><Footer/></div>;
 }

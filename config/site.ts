@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "QPID Solutions",
-  description: "Secure, intelligent and scalable digital infrastructure for ambitious businesses.",
-  url: "https://qpid.co.za",
-  email: "info@qpid.co.za",
-  phone: "+27 78 000 0000",
-  address: "Johannesburg, Gauteng, South Africa",
+  description: "Reliable, affordable and scalable ICT infrastructure, connectivity and technical services for South Africa.",
+  url: "https://qpidsolutions.co.za",
+  email: "sboniso@qpidsolutions.co.za",
+  phone: "+27 87 551 2518",
+  address: "Durban, KwaZulu-Natal, South Africa",
   navigation: [
     { label: "Services", href: "#services" }, { label: "Solutions", href: "#solutions" },
     { label: "Work", href: "#work" }, { label: "About", href: "#about" },

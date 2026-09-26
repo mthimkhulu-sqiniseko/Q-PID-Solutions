@@ -4,14 +4,14 @@ import { SmoothScroll } from "@/components/animations/smooth-scroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://qpid.co.za"),
-  title: { default: "QPID Solutions | Technology engineering", template: "%s | QPID Solutions" },
-  description: "Secure, intelligent and scalable digital infrastructure for ambitious businesses in South Africa.",
-  keywords: ["ICT infrastructure", "networking", "cloud computing", "cybersecurity", "software development", "South Africa"],
-  openGraph: { type: "website", locale: "en_ZA", siteName: "QPID Solutions", title: "QPID Solutions", description: "Engineering infrastructure for what is next." },
+  metadataBase: new URL("https://qpidsolutions.co.za"),
+  title: { default: "QPID Solutions | ICT infrastructure and connectivity", template: "%s | QPID Solutions" },
+  description: "Turn connectivity, infrastructure and IT support into a business advantage with practical, scalable ICT solutions from QPID Solutions.",
+  keywords: ["ICT infrastructure", "internet connectivity", "LTE", "fibre planning", "wireless networking", "VoIP", "cybersecurity", "IT support", "South Africa"],
+  openGraph: { type: "website", locale: "en_ZA", siteName: "QPID Solutions", title: "QPID Solutions", description: "Practical ICT solutions that keep South African businesses and communities moving forward." },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZA" className={GeistSans.variable}><body><SmoothScroll>{children}</SmoothScroll></body></html>;
+  return <html lang="en-ZA" className={GeistSans.variable}><body><a className="skip-link" href="#main-content">Skip to main content</a><SmoothScroll>{children}</SmoothScroll></body></html>;
 }
